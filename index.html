@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="images/iconHead.png" />
+    <title>Portfólios Infinitos</title>
+    <link rel="stylesheet" href="index_Style.css">
+
+</head>
+
+<body>
+    <header class="appbar">
+        <div class="wrap bar">
+            <div class="brand">
+                <div class="logo" aria-hidden="true"><span id="txtLogo" >IN</span></div>
+                <div>
+                    <div class="title">Infinity School</div>
+                    <div class="subtitle">Portal portfólios</div>
+                </div>
+            </div>
+            <div class="actions">
+                <button id="addBtn" class="btn primary" title="Adicionar portfólio">＋ Novo</button>
+                <button id="exportBtn" class="btn ghost" title="Exportar JSON">Exportar</button>
+                <label class="btn ghost" for="importInput" title="Importar JSON" style="cursor:pointer">Importar</label>
+                <input id="importInput" type="file" accept="application/json" hidden />
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="toolbar" aria-label="Ferramentas de busca e filtro">
+            <input id="search" type="search" placeholder="Buscar por nome, cargo, tag…" aria-label="Buscar" />
+            <select id="sort">
+                <option value="updated_desc">Mais recentes</option>
+                <option value="name_asc">Nome (A–Z)</option>
+                <option value="name_desc">Nome (Z–A)</option>
+                <option value="created_asc">Mais antigos</option>
+            </select>
+            <select id="tagFilter">
+                <option value="">Todas as tags</option>
+            </select>
+            <div class="hint">Dica: arraste um arquivo .json para a página para importar.</div>
+        </section>
+
+        <section id="cards" class="grid" aria-live="polite"></section>
+        <div id="empty" class="empty" style="display:none">Nenhum portfólio ainda. Clique em <b>＋ Novo</b> para começar.
+        </div>
+    </main>
+
+    <!-- Modal de criação/edição -->
+    <dialog id="modal" class="modal">
+        <header>
+            <strong id="modalTitle">Novo portfólio</strong>
+            <button id="closeModal" class="btn icon" aria-label="Fechar">✕</button>
+        </header>
+        <div class="content">
+            <div class="grid-form">
+                <div>
+                    <label for="name">Nome</label>
+                    <input id="name" required placeholder="Ex.: Ana Souza" />
+                </div>
+                <div>
+                    <label for="role">Cargo / Função</label>
+                    <input id="role" placeholder="Ex.: UX Designer" />
+                </div>
+                <div>
+                    <label for="website">Website</label>
+                    <input id="website" placeholder="https://…" />
+                </div>
+                <div>
+                    <label for="github">GitHub</label>
+                    <input id="github" placeholder="https://github.com/usuario" />
+                </div>
+                <div style="grid-column: 1 / -1">
+                    <label for="tags">Tags (separe por vírgula)</label>
+                    <input id="tags" placeholder="UI, Backend, Node, Figma" />
+                </div>
+            </div>
+            <div>
+                <label for="desc">Descrição</label>
+                <textarea id="desc" placeholder="Resumo do profissional, stack, destaques de projetos…"></textarea>
+            </div>
+        </div>
+        <div class="footer">
+            <span id="formHint" class="hint">Campos de links são opcionais.</span>
+            <div class="right">
+                <button id="deleteBtn" class="btn" style="display:none; background:#3a1111; border:1px solid #ff000033"
+                    title="Excluir">Excluir</button>
+                <button id="saveBtn" class="btn primary">Salvar</button>
+            </div>
+        </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    
+
+    <script src="index_Script.js"></script>
+
+</body>
+
+</html>
